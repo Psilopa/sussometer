@@ -155,7 +155,7 @@ def extract(fields, fp, conf):
 if __name__ == '__main__':
     with open("tools/ref_setup.toml", "rb") as f:
         conf = tomllib.load(f)
-    pprint.pp(conf)
+#    pprint.pp(conf)
     fp = sys.argv[1]
     #Parameters
     global ai_output_field
