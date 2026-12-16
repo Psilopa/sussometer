@@ -1,7 +1,7 @@
 # sussometer
 A tool for asessing the reliability of AI-generated collection label transcriptions. Mainly intended for insect label data. Based on preprocessed proof-read reference data files.
 
-Very much work in progresss and by defaults, assumes a fair bit.
+Very much work in progresss and by default, assumes a fair bit about file format (unique rows names that can be used as dictionary keys etc)
 
 # usage
 ## Creating reference files
