@@ -143,11 +143,13 @@ def extract(fields, fp, conf):
     outf.open("w",header)
     for (k,v) in outdict.items():
         outrow = k + v
-        od = {k:v for k,v in zip(header, outrow)}
-#        pprint.pp(od)
-        outf.add_row_from_dict(od,
-                               itersheets.new_column_action.INSERT
-                               )
+        try:
+            od = {k:str(v) for k,v in zip(header, outrow)}
+            outf.add_row_from_dict(od,
+                                   itersheets.new_column_action.INSERT)
+        except Exception as x:
+            print(od)
+            pass
     outf.close()
 
 

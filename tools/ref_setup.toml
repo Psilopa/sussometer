@@ -4,7 +4,7 @@ ai_output_field = "MYRawOCRData"
 # Where is the data in the AI output JSON
 ai_content_key = "output_text" 
 # Column with quality indicators (for Kotka, this will go to datasets)
-quality_field_name = 'MYDatasetID[2]'
+quality_field_name = 'MYDatasetID[0]'
 # If this string in in quality_field_name, try to use it
 good_enough_marker = "GX.19333"
 
@@ -18,7 +18,18 @@ output_file_naming = "%s_ref"
 [fields.1]
 fieldnames = ["verbatim_collector","verbatim_locality"]
 [fields.2]
-fieldnames = ["verbatim_collector"]
+fieldnames = ["verbatim_collector","verbatim_date"]
 [fields.3]
+fieldnames = ["verbatim_locality", "verbatim_date"]
+[fields.4]
+fieldnames = ["verbatim_locality", "verbatim_coordinates"]
+[fields.5]
+fieldnames = ["verbatim_coordinates"]
+[fields.6]
 fieldnames = ["verbatim_locality"]
+[fields.7]
+fieldnames = ["verbatim_collector"]
+[fields.8]
+fieldnames = ["verbatim_date"]
+
 
