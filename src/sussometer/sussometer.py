@@ -7,11 +7,13 @@ and color individual cells with their individual suss vector values.
 # stdlib
 import json
 import logging
+import platform
 # for main
 import sys
 import argparse
 from pathlib import Path
 import pprint
+from glob import glob
 
 # My own stuff
 from validcombo import test_known_combination
@@ -28,7 +30,6 @@ LOGLEVEL = logging.INFO
 logging.basicConfig(format='%(levelname)s:%(message)s', level=LOGLEVEL)
 log = logging.getLogger(__name__)
 #refstorage_log = log
-
 
 # Create a dictionary of style items ranging from  deep red at -1
 # to deep green at +1.
@@ -55,6 +56,7 @@ def color_from_sussvalue(x):
     return colormap[round(x, 1)]
 
 
+
 if __name__ == '__main__':
     print("Testing the susso-o-meter\n")
     ap = argparse.ArgumentParser()
@@ -64,7 +66,15 @@ if __name__ == '__main__':
 
     # Load refence data file(s)
     refdata = []
-    for fpath in args.reference_files: # Read all reference files
+    # Windows does not auto-expand command line wildcards
+    if platform.system() == 'Windows':
+        logging.debug("We are on Windows")
+        ref_files = glob(str(args.reference_files[0]))
+    else:
+        ref_files = args.reference_files
+        
+    logging.info(f"Reference files: {ref_files}")
+    for fpath in ref_files: # Read all reference files
         log.debug(f"Reading reference data file {fpath}.")
         filedata = load_ref_file( fpath ) # Tuple of rows
         refdata.append( RefStorage(filedata) )
